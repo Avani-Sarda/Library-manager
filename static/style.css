@@ -1,0 +1,131 @@
+:root {
+    --bg-dark: #0f111a;
+    --acc-primary: #7b2cbf;
+    --acc-primary-glow: rgba(123, 44, 191, 0.5);
+    --acc-secondary: #00b4d8;
+    --text-main: #f8f9fa;
+    --text-muted: #adb5bd;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --status-avail: #2ecc71;
+    --status-avail-bg: rgba(46, 204, 113, 0.15);
+    --status-issued: #e74c3c;
+    --status-issued-bg: rgba(231, 76, 60, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background animated globes */
+.background-globes {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1; overflow: hidden;
+}
+.globe {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    opacity: 0.5; animation: float 20s infinite alternate ease-in-out;
+}
+.globe-1 {
+    width: 40vw; height: 40vw; background: radial-gradient(circle, var(--acc-primary), transparent 70%);
+    top: -10%; left: -10%;
+}
+.globe-2 {
+    width: 35vw; height: 35vw; background: radial-gradient(circle, var(--acc-secondary), transparent 70%);
+    bottom: -10%; right: -10%; animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(5%, 10%); }
+}
+
+.main-container {
+    width: 90%; max-width: 1400px; margin: 2rem auto;
+    display: flex; flex-direction: column; gap: 2rem; z-index: 1;
+}
+
+.auth-view { max-width: 400px; }
+
+/* Glass Panels */
+.glass-panel {
+    background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: var(--glass-shadow);
+    padding: 2rem;
+}
+
+.main-header { padding: 2rem; position: relative; overflow: hidden; }
+.flex-header { display: flex; justify-content: space-between; align-items: center;}
+.user-info { display:flex; align-items:center; gap: 1rem; }
+
+.logo { display:flex; align-items:center; justify-content:center; gap: 1rem; }
+.logo i { font-size: 2.5rem; color: var(--acc-secondary); text-shadow: 0 0 15px var(--acc-secondary); }
+.logo h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700;
+    background: linear-gradient(135deg, #fff, #b19cd9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.dashboard-grid { display: grid; grid-template-columns: 350px 1fr; gap: 2rem; }
+.dashboard-grid.full-width { grid-template-columns: 1fr; }
+
+.actions-section { display: flex; flex-direction: column; gap: 2rem; }
+.action-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; gap: 0.5rem; align-items:center;}
+.action-card h2 i { color: var(--acc-primary); }
+
+.input-group { margin-bottom: 1.25rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.input-group input {
+    width: 100%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 0.8rem 1rem; color: #fff; font-family: 'Inter', sans-serif; transition: all 0.3s ease;
+}
+.input-group input:focus {
+    outline: none; border-color: var(--acc-primary); box-shadow: 0 0 10px var(--acc-primary-glow); background: rgba(0, 0, 0, 0.4);
+}
+
+.btn {
+    width: 100%; padding: 1rem; border: none; border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;
+}
+.btn-primary { background: linear-gradient(135deg, var(--acc-primary), #5a189a); color: #fff; box-shadow: 0 4px 15px var(--acc-primary-glow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--acc-primary-glow); background: linear-gradient(135deg, #9d4edd, var(--acc-primary)); }
+
+.btn-secondary { background: linear-gradient(135deg, #0077b6, var(--acc-secondary)); color: #fff; box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3); }
+.btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; display:flex; justify-content:center; align-items:center; }
+.btn-icon:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(180deg); }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.section-header h2 { font-family: 'Space Grotesk', sans-serif; gap: 0.5rem; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--glass-border); }
+th { background: rgba(0, 0, 0, 0.4); font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;}
+tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+
+.status-badge {
+    padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; display: inline-block;
+}
+.status-Available { color: var(--status-avail); background: var(--status-avail-bg); border: 1px solid rgba(46, 204, 113, 0.3); }
+.status-Issued { color: var(--status-issued); background: var(--status-issued-bg); border: 1px solid rgba(231, 76, 60, 0.3); }
+
+#toast-container { position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 1000; }
+.toast {
+    background: rgba(15, 17, 26, 0.8); backdrop-filter: blur(10px); border-left: 4px solid var(--acc-primary);
+    padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); color: #fff;
+    display: flex; align-items: center; gap: 1rem; transform: translateX(100%); opacity: 0; transition: all 0.4s ease;
+}
+.toast.show { transform: translateX(0); opacity: 1; }
+.toast.error { border-left-color: var(--status-issued); }
+.toast i { font-size: 1.5rem; }
+.toast.success i { color: var(--status-avail); }
+.toast.error i { color: var(--status-issued); }

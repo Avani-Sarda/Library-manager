@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexLib | Premium Library Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-globes"><div class="globe globe-1"></div><div class="globe globe-2"></div><div class="globe globe-3"></div></div>
+    
+    <div id="auth-container" class="main-container auth-view">
+        <div class="glass-panel login-card">
+            <div class="logo"><i class="ri-book-read-fill"></i><h1>NexLib</h1></div>
+            <p class="subtitle" style="text-align:center; margin-bottom: 2rem;">Staff & Student Portal</p>
+            <form id="login-form">
+                <div class="input-group"><label>Username / PRN</label><input type="text" id="login-user" required value="admin"></div>
+                <div class="input-group"><label>Password</label><input type="password" id="login-pass" required value="admin123"></div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="app-container" class="main-container" style="display: none;">
+        <header class="glass-panel main-header flex-header">
+            <div class="logo"><i class="ri-book-read-fill"></i><h1>NexLib</h1></div>
+            <div class="user-info">
+                <span id="welcome-text">Welcome</span>
+                <span id="role-badge" class="status-badge">Role</span>
+                <button id="logout-btn" class="btn btn-icon"><i class="ri-logout-circle-r-line"></i></button>
+            </div>
+        </header>
+
+        <!-- ================= EMPLOYEE VIEW ================= -->
+        <div id="employee-view" style="display: none; flex-direction:column; gap:2rem;">
+            <!-- Database Controls -->
+            <div class="glass-panel flex-header" style="padding:1rem 2rem;">
+                <h2 style="font-family:'Space Grotesk'"><i class="ri-database-2-line"></i> System Master Controls</h2>
+                <button id="native-excel-btn" class="btn btn-secondary" style="width:auto; padding: 0.5rem 1.5rem">
+                    <i class="ri-file-excel-2-fill"></i> Pop Open Excel Database
+                </button>
+            </div>
+            
+            <div class="dashboard-grid">
+                <section class="actions-section">
+                    <!-- Master Issue & Return -->
+                    <div class="glass-panel action-card">
+                        <h2><i class="ri-git-repository-line"></i> Staff: Issue / Return</h2>
+                        <form id="emp-issue-form" style="margin-bottom:1rem">
+                            <div class="input-group">
+                                <input type="text" id="emp-issue-book-id" placeholder="Book ID" required>
+                                <input type="text" id="emp-issue-user-name" placeholder="Student PRN/Username" required style="margin-top:0.5rem">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Process Issue</button>
+                        </form>
+                        <form id="emp-return-form" style="border-top:1px solid var(--glass-border); padding-top:1rem">
+                            <div class="input-group">
+                                <input type="text" id="emp-return-trans-id" placeholder="Transaction ID (e.g. TRX-123)" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Process Return</button>
+                        </form>
+                    </div>
+
+                    <!-- Manage Book Inventory -->
+                    <div class="glass-panel action-card">
+                        <h2><i class="ri-book-open-line"></i> Add / Delete Book</h2>
+                        <form id="add-book-form" style="margin-bottom:1rem">
+                            <div class="input-group">
+                                <input type="text" id="n-book-id" placeholder="New Book ID" required>
+                                <input type="text" id="n-book-title" placeholder="Title" required style="margin-top:0.5rem">
+                                <input type="text" id="n-book-auth" placeholder="Author" required style="margin-top:0.5rem">
+                                <input type="number" id="n-book-qty" placeholder="Total Stock" required style="margin-top:0.5rem">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Book</button>
+                        </form>
+                        <form id="del-book-form" style="border-top:1px solid var(--glass-border); padding-top:1rem">
+                            <div class="input-group">
+                                <input type="text" id="d-book-id" placeholder="Delete Book ID" required>
+                            </div>
+                            <button type="submit" style="background:#e74c3c;color:#fff" class="btn">Remove Book</button>
+                        </form>
+                    </div>
+
+                    <!-- Add User -->
+                    <div class="glass-panel action-card">
+                        <h2><i class="ri-user-add-line"></i> Register Profile</h2>
+                        <form id="add-user-form">
+                            <div class="input-group">
+                                <select id="new-user-role" style="width:100%;background:rgba(0,0,0,0.4);color:#fff;border:1px solid var(--glass-border);padding:0.5rem">
+                                    <option value="student">Student</option>
+                                    <option value="employee">Staff</option>
+                                </select>
+                                <input type="text" id="new-username" placeholder="Username" required style="margin-top:0.5rem">
+                                <input type="text" id="new-password" placeholder="Password" required style="margin-top:0.5rem">
+                                <input type="text" id="new-prn" placeholder="PRN/ID" required style="margin-top:0.5rem">
+                                <input type="text" id="new-dept" placeholder="Dept" required style="margin-top:0.5rem">
+                                <input type="text" id="new-school" placeholder="School" required style="margin-top:0.5rem">
+                                <input type="text" id="new-panel" placeholder="Panel" required style="margin-top:0.5rem">
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Create Profile</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="inventory-section" style="display:flex; flex-direction:column; gap:2rem;">
+                    <!-- Stock -->
+                    <div class="glass-panel">
+                        <div class="section-header">
+                            <h2><i class="ri-book-3-line"></i> Physical Stock Inventory</h2>
+                            <button id="refresh-stock" class="btn btn-icon"><i class="ri-refresh-line"></i></button>
+                        </div>
+                        <div class="table-container">
+                            <table id="stock-table">
+                                <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Total Stock</th><th>Available</th><th>Status</th></tr></thead>
+                                <tbody id="stock-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Users -->
+                    <div class="glass-panel">
+                        <div class="section-header">
+                            <h2><i class="ri-user-settings-line"></i> User Directory & Profile Holdings</h2>
+                            <button id="refresh-users" class="btn btn-icon"><i class="ri-refresh-line"></i></button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>PRN / ID</th><th>Role</th><th>Dept</th><th>School & Panel</th><th>Books Currently Issued</th></tr></thead>
+                                <tbody id="users-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Master Transactions -->
+                    <div class="glass-panel">
+                        <div class="section-header">
+                            <h2><i class="ri-history-line"></i> Global Transaction History</h2>
+                            <button id="refresh-trans" class="btn btn-icon"><i class="ri-refresh-line"></i></button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>Trans ID</th><th>Book ID & Title</th><th>User</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr></thead>
+                                <tbody id="trans-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ================= STUDENT VIEW ================= -->
+        <div id="student-view" class="dashboard-grid" style="display: none;">
+            <section class="actions-section">
+                <!-- Self Issue Book -->
+                <div class="glass-panel action-card">
+                    <h2><i class="ri-git-repository-line"></i> Self-Issue Book</h2>
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:1rem;">Your PRN is securely auto-attached.</p>
+                    <form id="stu-issue-form">
+                        <div class="input-group">
+                            <input type="text" id="stu-issue-book-id" placeholder="Book ID (e.g. 101)" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Issue to My Account</button>
+                    </form>
+                </div>
+
+                <!-- Self Return Book -->
+                <div class="glass-panel action-card">
+                    <h2><i class="ri-text-wrap"></i> Self-Return Book</h2>
+                    <form id="stu-return-form">
+                        <div class="input-group">
+                            <input type="text" id="stu-return-book-id" placeholder="Book ID" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Confirm Return</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="inventory-section glass-panel">
+                <div class="section-header">
+                    <h2><i class="ri-bookmark-3-line"></i> My Active Books & Reminders</h2>
+                    <button id="refresh-student" class="btn btn-icon"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="table-container">
+                    <table id="my-books-table">
+                        <thead><tr><th>Trans ID</th><th>Book Title</th><th>Issue Date</th><th>Due Return Date</th><th>Time Remaining</th></tr></thead>
+                        <tbody id="my-books-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div id="toast-container"></div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
